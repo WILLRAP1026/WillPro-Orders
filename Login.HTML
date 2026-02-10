@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  font-family: Arial;
+  background:#e5e7eb;
+}
+.box {
+  max-width:350px;
+  margin:100px auto;
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  text-align:center;
+}
+input {
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+button {
+  width:100%;
+  padding:12px;
+  background:#2563eb;
+  color:white;
+  border:none;
+  border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+<h2>Admin Login</h2>
+<input type="password" id="password" placeholder="Enter password">
+<button onclick="login()">Login</button>
+</div>
+
+<script>
+const ADMIN_PASSWORD="1234";
+function login(){
+let pass=document.getElementById("password").value;
+if(pass===ADMIN_PASSWORD){
+localStorage.setItem("isAdmin","true");
+window.location.href="dashboard.html";
+}else{
+alert("Wrong password");
+}
+}
+</script>
+</body>
+</html>

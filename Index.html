@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WillPro Orders</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background:#f4f6f8;
+}
+
+.container {
+  max-width:420px;
+  margin:30px auto;
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h2 {
+  text-align:center;
+  color:#1f2937;
+}
+
+label {
+  font-weight:bold;
+  display:block;
+  margin-top:10px;
+}
+
+input, select, textarea {
+  width:100%;
+  padding:12px;
+  margin-top:5px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+.addons label {
+  font-weight:normal;
+}
+
+button {
+  width:100%;
+  padding:14px;
+  background:#25D366;
+  border:none;
+  color:white;
+  font-size:16px;
+  border-radius:10px;
+  margin-top:15px;
+}
+
+.total {
+  text-align:center;
+  font-weight:bold;
+  margin-top:10px;
+  font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>WillPro Orders</h2>
+
+<form id="orderForm">
+
+<label>Name</label>
+<input id="name" required>
+
+<label>Phone</label>
+<input id="phone" type="tel" required>
+
+<label>Main Item</label>
+<select id="item" required>
+<option value="">Select Item</option>
+<option value="kota">Kota - R50</option>
+<option value="burger">Burger - R45</option>
+</select>
+
+<label>Add-ons</label>
+<div class="addons">
+<label><input type="checkbox" value="chips"> Chips (+R25)</label><br>
+<label><input type="checkbox" value="russian"> Russian (+R20)</label>
+</div>
+
+<label>Notes</label>
+<textarea id="notes" placeholder="e.g. No chilli, extra sauce"></textarea>
+
+<div class="total" id="total">Total: R0</div>
+
+<button type="submit">Send Order via WhatsApp</button>
+
+</form>
+</div>
+on.href = url;
+    });
+    <script>
+        const prices = {kota:50, burger:45, chips:25, russian:20};
+        
+        const item = document.getElementById("item");
+        const addons = document.querySelectorAll("input[type='checkbox']");
+        const totalDiv = document.getElementById("total");
+        
+        function calculate(){
+          let total = 0;
+        
+          if(item.value){
+            total += prices[item.value];
+          }
+        
+          addons.forEach(a=>{
+            if(a.checked){
+              total += prices[a.value];
+            }
+          });
+        
+          totalDiv.textContent = "Total: R" + total;
+          return total;
+        }
+        
+        // update total live
+        item.addEventListener("change", calculate);
+        addons.forEach(a => a.addEventListener("change", calculate));
+        
+        document.getElementById("orderForm").addEventListener("submit", function(e){
+          e.preventDefault();
+        
+          const name = document.getElementById("name").value.trim();
+          const phone = document.getElementById("phone").value.trim();
+          const notes = document.getElementById("notes").value.trim();
+          const total = calculate();
+        
+          if(!item.value){
+            alert("Please select an item");
+            return;
+          }
+        
+          // Collect selected addons
+          let selectedAddons = [];
+          addons.forEach(a => {
+            if(a.checked) selectedAddons.push(a.value);
+          });
+        
+          // Build detailed item list for WhatsApp
+          let itemList = `- ${item.value} – R${prices[item.value]}\n`;
+          selectedAddons.forEach(a => {
+            itemList += `- ${a} – R${prices[a]}\n`;
+          });
+        
+          let message = 
+        ` New Order
+        Items:
+        ${itemList}Total: R${total}
+        
+        Name: ${name}
+        Phone: ${phone}
+        Notes: ${notes}`;
+        
+          const shopNumber = "27679558157"; // replace with shop WhatsApp number
+          const url = "https://wa.me/" + shopNumber + "?text=" + encodeURIComponent(message);
+        
+          window.open(url, "_blank");
+        });
+        </script>
+
+</body>
+</html>

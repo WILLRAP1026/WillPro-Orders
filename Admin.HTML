@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  font-family: Arial;
+  background:#f3f4f6;
+}
+.container {
+  max-width:500px;
+  margin:30px auto;
+  background:white;
+  padding:20px;
+  border-radius:12px;
+}
+.order {
+  border-bottom:1px solid #ddd;
+  padding:6px 0;
+}
+button {
+  padding:10px;
+  margin-top:10px;
+  width:100%;
+  border:none;
+  border-radius:8px;
+}
+.clear {
+  background:#ef4444;
+  color:white;
+}
+.logout {
+  background:#6b7280;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+<script>
+if(localStorage.getItem("isAdmin")!=="true"){
+window.location.href="admin.html";
+}
+</script>
+
+<div class="container">
+<h2>Shop Dashboard</h2>
+<div id="orders"></div>
+<p id="total"></p>
+
+<button class="clear" onclick="clearOrders()">Clear Orders</button>
+<button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<script>
+function loadOrders(){
+let orders=JSON.parse(localStorage.getItem("orders"))||[];
+let list=document.getElementById("orders");
+let sum=0;
+list.innerHTML="";
+orders.forEach((o,i)=>{
+sum+=o.total;
+let div=document.createElement("div");
+div.className="order";
+div.textContent=(i+1)+". "+o.item+" - R"+o.total+" ("+o.time+")";
+list.appendChild(div);
+});
+document.getElementById("total").textContent="Today Sales: R"+sum;
+}
+
+function clearOrders(){
+if(confirm("Clear orders?")){
+localStorage.removeItem("orders");
+loadOrders();
+}
+}
+
+function logout(){
+localStorage.removeItem("isAdmin");
+window.location.href="admin.html";
+}
+
+loadOrders();
+</script>
+</body>
+</html>
